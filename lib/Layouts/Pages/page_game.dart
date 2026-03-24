@@ -1,11 +1,10 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_constructors_in_immutables, avoid_unnecessary_containers, avoid_print
 import 'dart:async';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flappy_bird/Layouts/Pages/page_start_screen.dart';
 import 'package:flappy_bird/Layouts/Widgets/widget_bird.dart';
 import 'package:flappy_bird/Layouts/Widgets/widget_barrier.dart';
-import 'package:flappy_bird/Layouts/Widgets/widget_cover.dart';
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 import '../../Database/database.dart';
 import '../../Global/constant.dart';
 import '../../Global/functions.dart';
@@ -54,10 +53,6 @@ class _GamePageState extends State<GamePage> {
               ),
             ),
           ),
-          Expanded(
-            flex: 1,
-            child: Cover(),
-          ),
         ]),
       ),
     );
@@ -97,6 +92,7 @@ class _GamePageState extends State<GamePage> {
       });
       if (birdIsDead()) {
         timer.cancel();
+        _playDeathSound();
         _showDialog();
       }
       time += 0.032;
@@ -140,6 +136,7 @@ class _GamePageState extends State<GamePage> {
 
   void resetGame() {
     Navigator.pop(context); // dismisses the alert dialog
+    _stopDeathSoundAndRestartMusic();
     setState(() {
       yAxis = 0;
       gameHasStarted = false;
@@ -151,6 +148,21 @@ class _GamePageState extends State<GamePage> {
     });
   }
 
+  void _playDeathSound() async {
+    if (play) {
+      await player.stop();
+      await deathPlayer.setReleaseMode(ReleaseMode.stop);
+      await deathPlayer.play(AssetSource("audio/Like nahin karoge na mat karo 😭😭🙏🙏 #youtubeshorts #shorts #short #youtubeshorts #foryou.m4a.mp3"));
+    }
+  }
+
+  void _stopDeathSoundAndRestartMusic() {
+    if (play) {
+      deathPlayer.stop();
+      player.play(AssetSource("audio/narendar modi song_ aashiqui 2_ Modi song_ ai modi song_ hindi song_bollywood songs.m4a.mp3"));
+    }
+  }
+
   // TODO: Alert Dialog with 2 options (try again, exit)
   void _showDialog() {
     showDialog(
@@ -160,11 +172,13 @@ class _GamePageState extends State<GamePage> {
         return AlertDialog(
           backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          title: myText("..Oops", Colors.blue[900], 35),
           actionsPadding: EdgeInsets.only(right: 8, bottom: 8),
           content: Container(
-            child: Lottie.asset("assets/pics/loss.json",
-                fit: BoxFit.cover),
+            height: 300,
+            child: Image.asset(
+              "assets/pics/loss.png",
+              fit: BoxFit.contain,
+            ),
           ),
           actions: [
             gameButton(() {

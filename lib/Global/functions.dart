@@ -19,7 +19,7 @@ Text myText(String txt, Color? color, double size){
 ElevatedButton gameButton(VoidCallback? onPress, String txt, Color color){
   return ElevatedButton(
     onPressed: onPress,
-    style: ElevatedButton.styleFrom(primary: color),
+    style: ElevatedButton.styleFrom(backgroundColor: color),
     child: myText(txt,Colors.white,20),
   );
 }
@@ -45,7 +45,9 @@ AlertDialog dialog(BuildContext context){
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     actionsPadding: EdgeInsets.only(right: 8, bottom: 8),
     title: myText("About Flappy Bird",Colors.black, 22),
-    content: Text(Str.about, style: TextStyle(fontFamily: "Magic4"),),
+    content: SingleChildScrollView(
+      child: Text(Str.about, style: TextStyle(fontFamily: "Magic4", fontSize: 14),),
+    ),
     actions: [
       gameButton(() {Navigator.pop(context);}, "Okay", Colors.deepOrange),
     ],
@@ -78,12 +80,12 @@ void init() {
   }else{
     write("audio", play);
   }
+  player.setReleaseMode(ReleaseMode.loop);
   if(play){
-    player.play(AssetSource("audio/Tintin.mp3"));
+    player.play(AssetSource("audio/narendar modi song_ aashiqui 2_ Modi song_ ai modi song_ hindi song_bollywood songs.m4a.mp3"));
   }else{
     player.stop();
   }
-  player.setReleaseMode(ReleaseMode.loop);
 }
 
 void navigate(context,navigate){

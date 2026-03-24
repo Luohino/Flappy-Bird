@@ -21,9 +21,11 @@ class Barrier extends StatelessWidget {
         height: (size.height) / (4 * barrierHeight) /2,
         width: size.width * barrierWidth / 2,
         decoration: BoxDecoration(
-          color: Colors.green,
-          border: Border.all(width: 10,color: Colors.green.shade900),
           borderRadius: BorderRadius.circular(16),
+          image: DecorationImage(
+            image: AssetImage(isTop ? 'assets/pics/pipe.jpg' : 'assets/pics/bottom.jpg'),
+            fit: BoxFit.cover,
+          ),
         ),
       ),
     );

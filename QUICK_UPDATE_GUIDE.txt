@@ -1,0 +1,50 @@
+═══════════════════════════════════════════════════════════
+    AUTO-UPDATE FEATURE - QUICK START GUIDE
+═══════════════════════════════════════════════════════════
+
+✅ WHAT'S DONE:
+- Auto-update system implemented
+- Checks for updates when app starts (after 2 seconds)
+- Downloads and installs APK automatically
+- Shows progress dialog
+- Can force updates (users can't skip)
+- Works without Play Store (perfect for third-party APKs)
+
+📋 WHAT YOU NEED TO DO:
+
+1. HOST YOUR update.json FILE
+   - Upload update.json to GitHub/your server/Firebase
+   - Get the public URL
+
+2. UPDATE THE CODE
+   - Edit: lib/Services/update_service.dart (line 12)
+   - Replace: UPDATE_CHECK_URL with your JSON URL
+
+3. WHEN YOU RELEASE AN UPDATE:
+   a) Build APK: flutter build apk --release
+   b) Upload APK somewhere (GitHub Releases, Drive, etc.)
+   c) Update update.json with:
+      - New version number
+      - APK download URL
+      - Update description
+   d) Done! Users get notified automatically
+
+📝 JSON FILE FORMAT:
+{
+  "version": "1.0.1",
+  "description": "What's new...",
+  "download_url": "https://link-to-your.apk",
+  "force_update": false
+}
+
+⚠️ IMPORTANT:
+- Use HTTPS URLs only
+- APK URL must be DIRECT DOWNLOAD link
+- Version numbers must increase (1.0.0 → 1.0.1 → 1.1.0)
+- Users need "Install from Unknown Sources" enabled
+
+💡 RECOMMENDED: Use GitHub Releases (free & reliable)
+
+📖 Full detailed guide: Read AUTO_UPDATE_SETUP.md
+
+═══════════════════════════════════════════════════════════

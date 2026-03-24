@@ -8,8 +8,8 @@ int topScore = 0;
 
 /// [Bird] Variables
 double yAxis = 0;
-double birdWidth = 0.183;
-double birdHeight = 0.183;
+double birdWidth = 0.15;
+double birdHeight = 0.12;
 
 /// Variables to calculate bird movements function [startGame] in [GamePage]
 double time = 0;
@@ -34,4 +34,5 @@ double screenEnd = -1.9;
 double screenStart = 3.5;
 /// audio
 final player = AudioPlayer();
+final deathPlayer = AudioPlayer();
 bool play = true;

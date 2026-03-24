@@ -29,7 +29,7 @@ class BirdSettings extends StatelessWidget {
                 height: 75,
                 child: Image.asset(
                   "assets/pics/bird.png",
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
@@ -43,7 +43,7 @@ class BirdSettings extends StatelessWidget {
                 height: 75,
                 child: Image.asset(
                   "assets/pics/blue.png",
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
@@ -57,7 +57,7 @@ class BirdSettings extends StatelessWidget {
                 height: 75,
                 child: Image.asset(
                   "assets/pics/green.png",
-                  fit: BoxFit.cover,
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
